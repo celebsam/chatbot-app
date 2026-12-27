@@ -1,6 +1,9 @@
 from flask import Flask, jsonify, request
 
-from chat_bot import ChatBot, SYSTEM_PROMPT
+try:
+    from api.chat_bot import ChatBot, SYSTEM_PROMPT
+except ModuleNotFoundError:
+    from chat_bot import ChatBot, SYSTEM_PROMPT
 
 
 app = Flask(__name__)
